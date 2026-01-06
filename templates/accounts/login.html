@@ -1,0 +1,415 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login | FARMEASE</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <style>
+      :root {
+        --primary: #2e7d32;
+        --primary-dark: #1b5e20;
+        --accent: #c8e6c9;
+        --text: #2d2d2d;
+        --text-light: #666;
+        --bg: #f8fff8;
+        --white: #ffffff;
+        --error: #d32f2f;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        background: var(--bg);
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden; 
+      }
+
+      .login-container {
+        width: 100%;
+        max-width: 1400px;
+        height: 90vh;
+        background: var(--white);
+        border-radius: 30px;
+        box-shadow: 0 20px 60px rgba(46, 125, 50, 0.15);
+        display: flex;
+        overflow: hidden;
+        margin: 20px;
+        position: relative;
+      }
+
+      /* LEFT SIDE - FORM */
+      .login-form-section {
+        flex: 1;
+        padding: 4rem 8%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        background: var(--white);
+        position: relative;
+      }
+
+      .back-link {
+        position: absolute;
+        top: 40px;
+        left: 8%;
+        text-decoration: none;
+        color: var(--text-light);
+        font-size: 0.9rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: 0.3s;
+      }
+
+      .back-link:hover {
+        color: var(--primary);
+      }
+
+      .login-header h1 {
+        font-size: 2.5rem;
+        color: var(--text);
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+
+      .login-header p {
+        color: var(--text-light);
+        margin-bottom: 2rem;
+      }
+
+      .messages {
+        list-style: none;
+        margin-bottom: 1.5rem;
+        padding: 0;
+      }
+      .messages li {
+        background: #ffebee;
+        color: var(--error);
+        padding: 10px 15px;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        border: 1px solid #ffcdd2;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .input-group {
+        margin-bottom: 1.5rem;
+        position: relative;
+      }
+
+      .input-group label {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--text);
+        font-weight: 500;
+        font-size: 0.95rem;
+      }
+
+      .input-wrapper {
+        position: relative;
+      }
+
+      .input-wrapper input {
+        width: 100%;
+        padding: 16px 20px;
+        padding-right: 45px;
+        border: 2px solid #eee;
+        border-radius: 12px;
+        font-size: 1rem;
+        transition: 0.3s ease;
+        background: #fafafa;
+      }
+
+      .input-wrapper input:focus {
+        outline: none;
+        border-color: var(--primary);
+        background: #fff;
+        box-shadow: 0 0 0 4px rgba(46, 125, 50, 0.1);
+      }
+
+      .input-icon {
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #aaa;
+        font-size: 1.1rem;
+        transition: 0.3s;
+      }
+
+      /* Eye Icon Toggle Style */
+      #togglePassword {
+        cursor: pointer;
+      }
+      #togglePassword:hover {
+        color: var(--primary);
+      }
+
+      .form-options {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+        font-size: 0.9rem;
+      }
+
+      .remember-me {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--text-light);
+        cursor: pointer;
+      }
+
+      .forgot-link {
+        color: var(--primary);
+        text-decoration: none;
+        font-weight: 500;
+      }
+
+      .login-btn {
+        width: 100%;
+        background: var(--primary);
+        color: white;
+        padding: 16px;
+        border: none;
+        border-radius: 12px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s;
+        box-shadow: 0 8px 20px rgba(46, 125, 50, 0.3);
+      }
+
+      .login-btn:hover {
+        background: var(--primary-dark);
+        transform: translateY(-2px);
+      }
+
+      .signup-prompt {
+        text-align: center;
+        margin-top: 2rem;
+        color: var(--text-light);
+        font-size: 0.95rem;
+        position: relative;
+      }
+      
+      .signup-prompt::before {
+        content: "";
+        display: block;
+        width: 100%;
+        height: 1px;
+        background: #eee;
+        margin-bottom: 1.5rem;
+      }
+
+      .signup-prompt a {
+        color: var(--primary);
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      /* RIGHT SIDE - BRANDING */
+      .branding-section {
+        flex: 1;
+        background: var(--primary);
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 4rem 6%;
+        color: white;
+        overflow: hidden;
+      }
+
+      .branding-section::before {
+        content: "";
+        position: absolute;
+        top: -20%;
+        right: -20%;
+        width: 140%;
+        height: 140%;
+        background: repeating-radial-gradient(
+          circle at 50% 50%,
+          rgba(255, 255, 255, 0.03),
+          rgba(255, 255, 255, 0.03) 20px,
+          transparent 21px,
+          transparent 60px
+        );
+        opacity: 0.6;
+        animation: rotateBg 60s linear infinite;
+      }
+
+      .branding-section::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, rgba(46, 125, 50, 0.9), rgba(27, 94, 32, 0.95));
+        z-index: 1;
+      }
+
+      .brand-content {
+        position: relative;
+        z-index: 2;
+      }
+
+      .quote-icon {
+        width: 50px;
+        height: 50px;
+        background: #81c784;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        color: var(--primary-dark);
+        margin-bottom: 2rem;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      }
+
+      .brand-title {
+        font-size: 4rem;
+        line-height: 1.1;
+        font-weight: 700;
+        margin-bottom: 2rem;
+      }
+
+      .brand-quote {
+        font-size: 1.1rem;
+        line-height: 1.8;
+        opacity: 0.9;
+        margin-bottom: 2.5rem;
+        border-left: 3px solid #81c784;
+        padding-left: 20px;
+      }
+
+      @keyframes rotateBg {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+
+      @media (max-width: 900px) {
+        .branding-section { display: none; }
+        .login-container { height: auto; min-height: 600px; }
+      }
+    </style>
+  </head>
+  <body>
+    
+    <div class="login-container">
+      
+      <div class="login-form-section">
+        <a href="{% url 'index' %}" class="back-link">
+          <i class="fas fa-arrow-left"></i> Back to Home
+        </a>
+
+        <div class="login-header">
+          <h1>Welcome Back</h1>
+          <p>Please enter your details to sign in.</p>
+        </div>
+
+        {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+            <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>
+                <i class="fas fa-exclamation-circle"></i> {{ message }}
+            </li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+
+        <form method="POST" action="">
+          {% csrf_token %}
+          
+          <div class="input-group">
+            <label for="email">Email Address</label>
+            <div class="input-wrapper">
+              <input type="email" name="email" id="email" placeholder="name@company.com" required />
+              <i class="fas fa-envelope input-icon"></i>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="password">Password</label>
+            <div class="input-wrapper">
+              <input type="password" name="password" id="password" placeholder="••••••••" required />
+              <i class="fas fa-eye input-icon" id="togglePassword"></i>
+            </div>
+          </div>
+
+          <div class="form-options">
+            <label class="remember-me">
+              {% comment %} <input type="checkbox" name="remember_me" /> Remember me {% endcomment %}
+            </label>
+            <a href="#" class="forgot-link">Forgot Password?</a>
+          </div>
+
+          <button type="submit" class="login-btn">Sign In</button>
+        </form>
+
+        <div class="signup-prompt">
+          Don't have an account? 
+          <a href="{% url 'signup' %}">Create an account</a>
+        </div>
+      </div>
+
+      <div class="branding-section">
+        <div class="brand-content">
+          <div class="quote-icon">
+            <i class="fas fa-quote-left"></i>
+          </div>
+          
+          <h2 class="brand-title">
+            Cultivate<br />
+            Success.
+          </h2>
+          
+          <p class="brand-quote">
+            "FARMEASE has completely transformed how I manage my crops. The real-time market data helps me sell at the right price, every time."
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <script>
+      const togglePassword = document.querySelector('#togglePassword');
+      const passwordField = document.querySelector('#password');
+
+      togglePassword.addEventListener('click', function () {
+        // Toggle the type attribute
+        const type = passwordField.getAttribute('type') === 'password' ? 'text' : 'password';
+        passwordField.setAttribute('type', type);
+        
+        // Toggle the eye icon between eye and eye-slash
+        this.classList.toggle('fa-eye');
+        this.classList.toggle('fa-eye-slash');
+      });
+    </script>
+
+  </body>
+</html>

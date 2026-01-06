@@ -1,0 +1,462 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Account | FARMEASE</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <style>
+      :root {
+        /* FARMEASE Palette */
+        --primary: #2e7d32;
+        --primary-dark: #1b5e20;
+        --accent: #c8e6c9;
+        --text: #2d2d2d;
+        --text-light: #666;
+        --bg: #f8fff8;
+        --white: #ffffff;
+        --error: #d32f2f;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        background: var(--bg);
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+
+      /* Main Container */
+      .register-container {
+        width: 100%;
+        max-width: 1400px;
+        height: 90vh;
+        background: var(--white);
+        border-radius: 30px;
+        box-shadow: 0 20px 60px rgba(46, 125, 50, 0.15);
+        display: flex;
+        overflow: hidden;
+        margin: 20px;
+      }
+
+      /* --- LEFT SIDE: BRANDING (Swapped position from Login) --- */
+      .branding-section {
+        flex: 1;
+        background: var(--primary);
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 4rem 6%;
+        color: white;
+        overflow: hidden;
+      }
+
+      /* Abstract Swirl Pattern */
+      .branding-section::before {
+        content: "";
+        position: absolute;
+        top: -20%;
+        left: -20%; /* Adjusted for left side */
+        width: 140%;
+        height: 140%;
+        background: repeating-radial-gradient(
+          circle at 50% 50%,
+          rgba(255, 255, 255, 0.03),
+          rgba(255, 255, 255, 0.03) 20px,
+          transparent 21px,
+          transparent 60px
+        );
+        opacity: 0.6;
+        animation: rotateBg 60s linear infinite;
+      }
+
+      .branding-section::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          135deg,
+          rgba(46, 125, 50, 0.9),
+          rgba(27, 94, 32, 0.95)
+        );
+        z-index: 1;
+      }
+
+      .brand-content {
+        position: relative;
+        z-index: 2;
+      }
+
+      .brand-title {
+        font-size: 3.5rem;
+        line-height: 1.1;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+      }
+
+      .brand-list {
+        list-style: none;
+        margin-top: 2rem;
+      }
+
+      .brand-list li {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        font-size: 1.1rem;
+        margin-bottom: 1.5rem;
+        opacity: 0.9;
+      }
+
+      .brand-list i {
+        background: rgba(255, 255, 255, 0.2);
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+      }
+
+      /* --- RIGHT SIDE: FORM --- */
+      .form-section {
+        flex: 1;
+        padding: 2rem 8%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        background: var(--white);
+        position: relative;
+        overflow-y: auto; /* Allow scroll if form is long */
+      }
+
+      .back-link {
+        position: absolute;
+        top: 30px;
+        right: 8%; /* Right aligned now */
+        text-decoration: none;
+        color: var(--text-light);
+        font-size: 0.9rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: 0.3s;
+      }
+
+      .back-link:hover {
+        color: var(--primary);
+      }
+
+      .form-header h1 {
+        font-size: 2.2rem;
+        color: var(--text);
+        font-weight: 700;
+        margin-bottom: 5px;
+      }
+
+      .form-header p {
+        color: var(--text-light);
+        margin-bottom: 2rem;
+      }
+
+      .messages {
+        list-style: none;
+        margin-bottom: 1rem;
+        padding: 0;
+      }
+      .messages li {
+        background: #ffebee;
+        color: var(--error);
+        padding: 10px;
+        border-radius: 8px;
+        font-size: 0.85rem;
+        border: 1px solid #ffcdd2;
+        margin-bottom: 5px;
+      }
+
+      /* Scrollbar styling for form section */
+      .form-section::-webkit-scrollbar {
+        width: 6px;
+      }
+      .form-section::-webkit-scrollbar-thumb {
+        background-color: #ddd;
+        border-radius: 4px;
+      }
+
+      .input-group {
+        margin-bottom: 1.2rem;
+      }
+
+      .input-group label {
+        display: block;
+        margin-bottom: 6px;
+        color: var(--text);
+        font-weight: 500;
+        font-size: 0.9rem;
+      }
+
+      .input-wrapper {
+        position: relative;
+      }
+
+      .input-wrapper input,
+      .input-wrapper select {
+        width: 100%;
+        padding: 14px 20px;
+        padding-right: 45px;
+        border: 2px solid #eee;
+        border-radius: 12px;
+        font-size: 0.95rem;
+        transition: 0.3s ease;
+        background: #fafafa;
+        color: var(--text);
+      }
+
+      .input-wrapper input:focus,
+      .input-wrapper select:focus {
+        outline: none;
+        border-color: var(--primary);
+        background: #fff;
+        box-shadow: 0 0 0 4px rgba(46, 125, 50, 0.1);
+      }
+
+      .input-icon {
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #aaa;
+        font-size: 1rem;
+      }
+
+      .terms-checkbox {
+        display: flex;
+        align-items: start;
+        gap: 10px;
+        font-size: 0.85rem;
+        color: var(--text-light);
+        margin-bottom: 1.5rem;
+        cursor: pointer;
+      }
+
+      .terms-checkbox input {
+        margin-top: 4px;
+        accent-color: var(--primary);
+      }
+
+      .register-btn {
+        width: 100%;
+        background: var(--primary);
+        color: white;
+        padding: 15px;
+        border: none;
+        border-radius: 12px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s;
+        box-shadow: 0 8px 20px rgba(46, 125, 50, 0.3);
+      }
+
+      .register-btn:hover {
+        background: var(--primary-dark);
+        transform: translateY(-2px);
+      }
+
+      .login-prompt {
+        text-align: center;
+        margin-top: 1.5rem;
+        color: var(--text-light);
+        font-size: 0.9rem;
+      }
+
+      .login-prompt a {
+        color: var(--primary);
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      @keyframes rotateBg {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* Responsive */
+      @media (max-width: 900px) {
+        .branding-section {
+          display: none;
+        }
+        .register-container {
+          height: auto;
+          min-height: 100vh;
+          border-radius: 0;
+          margin: 0;
+          box-shadow: none;
+        }
+        .form-section {
+          padding: 2rem 5%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="register-container">
+      <div class="branding-section">
+        <div class="brand-content">
+          <h2 class="brand-title">
+            Join the<br />
+            Revolution.
+          </h2>
+
+          <ul class="brand-list">
+            <li>
+              <i class="fas fa-check"></i>
+              <span>Get AI-based crop recommendations</span>
+            </li>
+            <li>
+              <i class="fas fa-check"></i>
+              <span>Connect directly with buyers</span>
+            </li>
+            <li>
+              <i class="fas fa-check"></i>
+              <span>Access real-time weather alerts</span>
+            </li>
+            <li>
+              <i class="fas fa-check"></i>
+              <span>Expert consultation 24/7</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <a href="{% url 'index' %}" class="back-link">
+          <i class="fas fa-home"></i> Home
+        </a>
+
+        <div class="form-header">
+          <h1>Create Account</h1>
+          <p>Start your smart farming journey today.</p>
+        </div>
+
+        {% if messages %}
+        <ul class="messages">
+          {% for message in messages %}
+          <li class="{{ message.tags }}">
+            <i class="fas fa-exclamation-triangle"></i> {{ message }}
+          </li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+
+        <form method="POST" action="">
+          {% csrf_token %}
+
+          <div class="input-group">
+            <label for="fullname">Full Name</label>
+            <div class="input-wrapper">
+              <input
+                type="text"
+                name="first_name"
+                id="fullname"
+                placeholder="Enter Name"
+                required
+              />
+              <i class="fas fa-user input-icon"></i>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="username">Username</label>
+            <div class="input-wrapper">
+              <input
+                type="text"
+                name="username"
+                id="username"
+                placeholder="Choose a unique username"
+                required
+              />
+              <i class="fas fa-at input-icon"></i>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="email">Email Address</label>
+            <div class="input-wrapper">
+              <input
+                type="email"
+                name="email"
+                id="email"
+                placeholder="name@example.com"
+                required
+              />
+              <i class="fas fa-envelope input-icon"></i>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="password">Password</label>
+            <div class="input-wrapper">
+              <input
+                type="password"
+                name="password"
+                id="password"
+                placeholder="Min. 8 characters"
+                required
+              />
+              <i class="fas fa-lock input-icon"></i>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="confirm_password">Confirm Password</label>
+            <div class="input-wrapper">
+              <input
+                type="password"
+                name="confirm_password"
+                id="confirm_password"
+                placeholder="Repeat password"
+                required
+              />
+              <i class="fas fa-lock input-icon"></i>
+            </div>
+          </div>
+
+          <button type="submit" class="register-btn">Sign Up</button>
+        </form>
+
+        <div class="login-prompt">
+          Already have an account?
+          <a href="{% url 'login' %}">Sign In</a>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

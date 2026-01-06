@@ -1,0 +1,418 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | FARMEASE</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    
+    <style>
+        :root {
+            --primary-grad: linear-gradient(135deg, #1e5128 0%, #4e944f 100%);
+            --accent: #d4e157;
+            --bg-body: #f1f5f2;
+            --sidebar-width: 280px;
+            --card-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+            --text-dark: #1a2f23;
+            --white: #ffffff;
+            --border-color: #e2e8f0;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-dark);
+            margin: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* --- Sidebar & Mobile Nav --- */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: var(--primary-grad);
+            color: #fff;
+            position: fixed;
+            height: 100vh;
+            z-index: 1000;
+            box-shadow: 4px 0 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .mobile-toggle {
+            display: none;
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1100;
+            background: #1e5128;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .sidebar-header { padding: 40px 30px; text-align: center; }
+        .brand-logo { font-size: 1.8rem; font-weight: 800; color: var(--accent); }
+
+        .sidebar-nav { padding: 10px 20px; }
+        .sidebar-nav a {
+            display: flex; align-items: center; padding: 14px 20px;
+            color: rgba(255,255,255,0.8); text-decoration: none;
+            gap: 15px; border-radius: 12px; margin-bottom: 8px; transition: 0.3s;
+        }
+        .sidebar-nav a:hover, .sidebar-nav a.active { background: rgba(255,255,255,0.15); color: #fff; }
+
+        /* --- Main Content --- */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            padding: 30px;
+            min-height: 100vh;
+            transition: margin-left 0.3s ease;
+        }
+
+        .top-profile-bar {
+            background: var(--white);
+            padding: 15px 30px;
+            border-radius: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .admin-avatar {
+            width: 40px; height: 40px;
+            background: var(--primary-grad);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-weight: bold;
+        }
+
+        /* --- Table Responsive --- */
+        .table-card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 20px;
+            box-shadow: var(--card-shadow);
+            overflow-x: auto; /* Enable horizontal scroll for small screens */
+        }
+
+        table { width: 100%; min-width: 600px; border-collapse: separate; border-spacing: 0 10px; }
+        th { padding: 15px; color: #718096; font-size: 0.75rem; text-transform: uppercase; text-align: left; }
+        td { padding: 15px; border-top: 1px solid #edf2f7; border-bottom: 1px solid #edf2f7; }
+        
+        .inline-edit { border: 1px solid transparent; background: transparent; padding: 5px; width: 100%; font-family: inherit; font-size: 0.9rem; }
+        .inline-edit:focus { border-bottom: 2px solid #4e944f; outline: none; }
+
+        .btn-circle {
+            height: 38px; border-radius: 10px;
+            display: inline-flex; align-items: center; justify-content: center;
+            border: none; cursor: pointer; transition: 0.2s; font-weight: 600;
+        }
+        .btn-edit { background: #f0fdf4; color: #166534; }
+        .btn-del { background: #fef2f2; color: #991b1b; }
+
+        /* --- Responsive Modal --- */
+        .modal-overlay {
+            display: none; position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(26, 47, 35, 0.7);
+            backdrop-filter: blur(5px);
+            z-index: 2000; align-items: center; justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: var(--white);
+            width: 100%;
+            max-width: 550px;
+            border-radius: 24px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: modalFadeUp 0.3s ease-out;
+        }
+
+        .modal-body { padding: 25px; }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .full-width { grid-column: span 2; }
+        
+        .modal-input {
+            width: 100%; padding: 12px 12px 12px 40px;
+            border-radius: 10px; border: 1.5px solid var(--border-color);
+            background: #f8fafc; font-family: inherit; box-sizing: border-box;
+        }
+
+        /* --- Mobile Responsive Rules --- */
+        @media (max-width: 992px) {
+            .sidebar { transform: translateX(-100%); }
+            .sidebar.active { transform: translateX(0); }
+            .main-content { margin-left: 0; padding-top: 80px; }
+            .mobile-toggle { display: block; }
+        }
+
+        @media (max-width: 576px) {
+            .form-grid { grid-template-columns: 1fr; }
+            .full-width { grid-column: span 1; }
+            .top-profile-bar { justify-content: center; text-align: center; }
+        }
+
+        /* --- Toast --- */
+        #toast-container { position: fixed; top: 20px; right: 20px; z-index: 9999; }
+        .toast-msg {
+            background: white; padding: 15px; border-radius: 12px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            display: flex; align-items: center; gap: 12px; margin-bottom: 10px;
+            border-left: 5px solid #166534; animation: slideIn 0.3s ease-out forwards;
+        }
+    </style>
+</head>
+<body> 
+
+<button class="mobile-toggle" id="menuBtn"><i class="fas fa-bars"></i></button>
+<div id="toast-container"></div>
+
+<div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <div class="brand-logo">FARMEASE</div>
+        <p style="font-size: 0.7rem; color: #a3e635; margin-top: 5px;">AGRICULTURE MANAGEMENT</p>
+    </div>
+    <nav class="sidebar-nav">
+        <a href="#" class="active"><i class="fas fa-columns"></i> Dashboard</a>
+        <a href="#"><i class="fas fa-users-cog"></i> User Control</a>
+        <a href="#"><i class="fas fa-seedling"></i> Crops & Inventory</a>
+        <a href="#"><i class="fas fa-chart-pie"></i> Performance</a>
+        <div style="margin-top: 50px; opacity: 0.6">
+            <a href="{% url 'logout' %}"><i class="fas fa-power-off"></i> Logout</a>
+        </div>
+    </nav>
+</div>
+
+<div class="main-content">
+    <div class="top-profile-bar">
+        <div>
+            <h2 style="margin:0; font-size: 1.3rem;">User Management</h2>
+            <small style="color: #64748b;">Manage system access and roles</small>
+        </div>
+        <div style="display: flex; align-items: center; gap: 12px;">
+            <div style="text-align: right;">
+                <div style="font-weight: 700; font-size: 0.9rem;">{{ request.user.username }}</div>
+                <small style="color: #166534;">System Admin</small>
+            </div>
+            <div class="admin-avatar">{{ request.user.username|slice:":1"|upper }}</div>
+        </div>
+    </div>
+
+    <div class="table-card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;">
+            <h3 style="margin:0">Active Users</h3>
+            <button id="openAddUserModal" class="btn-circle btn-edit" style="padding: 0 15px; gap: 8px; background: #1e5128; color: white;">
+                <i class="fas fa-plus"></i> Add New User
+            </button>
+        </div>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>User Details</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th style="text-align: right;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr class="user-row" id="user-row-{{ user.id }}">
+                    <td><span style="color: #94a3b8;">#{{ user.id }}</span></td>
+                    <td>
+                        <input type="text" class="inline-edit" value="{{ user.username }}" id="username-{{ user.id }}" style="font-weight: 600;">
+                        <input type="text" class="inline-edit" value="{{ user.first_name }}" id="first_name-{{ user.id }}" style="font-size: 0.8rem; color: #64748b;">
+                    </td>
+                    <td><input type="email" class="inline-edit" value="{{ user.email }}" id="email-{{ user.id }}"></td>
+                    <td>
+                        <select id="role-{{ user.id }}" style="border:none; background: #f1f5f9; padding: 6px; border-radius: 8px; font-size: 0.85rem;">
+                            <option value="admin" {% if user.role == 'admin' %}selected{% endif %}>Admin</option>
+                            <option value="consultant" {% if user.role == 'consultant' %}selected{% endif %}>Consultant</option>
+                            <option value="user" {% if user.role == 'user' %}selected{% endif %}>User</option>
+                        </select>
+                    </td>
+                    <td style="text-align: right;">
+                        <div style="display: flex; gap: 5px; justify-content: flex-end;">
+                            <button class="btn-circle btn-edit edit-btn" data-id="{{ user.id }}"><i class="fas fa-check"></i></button>
+                            <button class="btn-circle btn-del delete-btn" data-id="{{ user.id }}"><i class="fas fa-trash-alt"></i></button>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div id="addUserModal" class="modal-overlay">
+    <div class="modal-content">
+        <div class="modal-header" style="background: var(--primary-grad); color: white; padding: 20px 25px;">
+            <h3 style="margin:0;">Create New User</h3>
+            <p style="margin: 5px 0 0; font-size: 0.8rem; opacity: 0.8;">Assign platform roles and credentials</p>
+        </div>
+
+        <form id="addUserForm" autocomplete="off">
+            {% csrf_token %}
+            <div class="modal-body">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label style="font-size: 0.8rem; font-weight: 600;">First Name</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-user"></i>
+                            <input name="first_name" type="text" required class="modal-input" placeholder="e.g. John" value="" autocomplete="new-password">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label style="font-size: 0.8rem; font-weight: 600;">Username</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-at"></i>
+                            <input name="username" type="text" required class="modal-input" placeholder="e.g. john_doe" value="" autocomplete="new-password">
+                        </div>
+                    </div>
+                    <div class="form-group full-width">
+                        <label style="font-size: 0.8rem; font-weight: 600;">Email Address</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-envelope"></i>
+                            <input name="email" type="email" required class="modal-input" placeholder="john@example.com" value="" autocomplete="new-password">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label style="font-size: 0.8rem; font-weight: 600;">Password</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-lock"></i>
+                            <input name="password" type="password" required class="modal-input" placeholder="••••••••" value="" autocomplete="new-password">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label style="font-size: 0.8rem; font-weight: 600;">Confirm Password</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-shield-alt"></i>
+                            <input name="confirm_password" type="password" required class="modal-input" placeholder="••••••••" value="" autocomplete="new-password">
+                        </div>
+                    </div>
+                    <div class="form-group full-width">
+                        <label style="font-size: 0.8rem; font-weight: 600;">Platform Role</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-user-tag"></i>
+                            <select name="role" required class="modal-input" style="appearance: none;">
+                                <option value="user">Standard User</option>
+                                <option value="consultant">Consultant</option>
+                                <option value="admin">Administrator</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer" style="padding: 0 25px 25px; display: flex; justify-content: flex-end; gap: 10px;">
+                <button type="button" id="closeModal" class="btn-circle" style="background: #f1f5f9; padding: 0 20px; color: #64748b;">Cancel</button>
+                <button type="submit" class="btn-circle" style="background: #1e5128; padding: 0 20px; color: white;">Create User</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    function createToast(message, type = 'success') {
+        const icon = type === 'success' ? 'fa-check-circle' : 'fa-exclamation-triangle';
+        const color = type === 'success' ? '#166534' : '#991b1b';
+        const toast = $(`
+            <div class="toast-msg" style="border-left-color: ${color}">
+                <i class="fas ${icon}" style="color: ${color}; font-size: 1.1rem;"></i>
+                <div style="font-size: 0.85rem; font-weight: 500;">${message}</div>
+            </div>
+        `);
+        $('#toast-container').append(toast);
+        setTimeout(() => { toast.fadeOut(400, function() { $(this).remove(); }); }, 3000);
+    }
+
+    $(document).ready(function() {
+        // Mobile Sidebar Toggle
+        $('#menuBtn').click(function() {
+            $('#sidebar').toggleClass('active');
+        });
+
+        // Close sidebar when clicking outside on mobile
+        $(document).click(function(e) {
+            if (!$(e.target).closest('#sidebar, #menuBtn').length) {
+                $('#sidebar').removeClass('active');
+            }
+        });
+
+        // Modal Control - Clear fields on open to be safe
+        $('#openAddUserModal').click(function() {
+            $('#addUserForm')[0].reset(); 
+            $('#addUserModal').css('display', 'flex').hide().fadeIn(200);
+        });
+        
+        $('#closeModal').click(() => $('#addUserModal').fadeOut(200));
+
+        // Ajax Add User
+        $('#addUserForm').submit(function(e) {
+            e.preventDefault();
+            $.ajax({
+                url: "{% url 'ajax_add_user' %}",
+                type: "POST",
+                data: $(this).serialize(),
+                success: function(res) {
+                    if(res.status === 'success') {
+                        $('#addUserModal').fadeOut(200);
+                        createToast("New user added successfully!");
+                        setTimeout(() => location.reload(), 800);
+                    } else {
+                        createToast(res.message, 'error');
+                    }
+                }
+            });
+        });
+
+        // Ajax Edit User
+        $('.edit-btn').click(function() {
+            const id = $(this).data('id');
+            const data = {
+                'user_id': id,
+                'username': $('#username-'+id).val(),
+                'first_name': $('#first_name-'+id).val(),
+                'email': $('#email-'+id).val(),
+                'role': $('#role-'+id).val(),
+                'csrfmiddlewaretoken': '{{ csrf_token }}'
+            };
+            $.ajax({
+                url: "{% url 'ajax_edit_user' %}",
+                type: "POST",
+                data: data,
+                success: function(res) {
+                    createToast(res.status === 'success' ? "User info updated." : res.message, res.status);
+                }
+            });
+        });
+
+        // Ajax Delete User
+        $('.delete-btn').click(function() {
+            const id = $(this).data('id');
+            if(!confirm("Are you sure you want to delete this user?")) return;
+            $.ajax({
+                url: "{% url 'ajax_delete_user' %}",
+                type: "POST",
+                data: { 'user_id': id, 'csrfmiddlewaretoken': '{{ csrf_token }}' },
+                success: function() {
+                    $(`#user-row-${id}`).fadeOut(400, function() { $(this).remove(); });
+                    createToast("User has been removed.");
+                }
+            });
+        });
+    });
+</script>
+</body>
+</html>

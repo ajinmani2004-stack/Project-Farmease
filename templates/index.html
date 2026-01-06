@@ -1,0 +1,292 @@
+{% extends 'base.html' %} {% load static %} {% block content %}
+<section class="hero">
+  <div class="hero-slider">
+    <div
+      class="slide active"
+      style="
+        background-image: url('https://www.zenadrone.com/wp-content/uploads/2022/10/smart-farming-and-plantation-1200x900.jpg');
+      "
+    ></div>
+    <div
+      class="slide"
+      style="
+        background-image: url('https://equinoxsdrones.com/wp-content/uploads/2023/08/WhatsApp-Image-2023-08-01-at-6.26.56-PM-1024x682.jpeg');
+      "
+    ></div>
+    <div
+      class="slide"
+      style="
+        background-image: url('https://www.zettafarms.com/wp-content/uploads/2024/01/2952.jpg');
+      "
+    ></div>
+  </div>
+  <div class="hero-content" data-aos="fade-up">
+    <h1>Future of Farming is Here</h1>
+    <div id="typed"></div>
+    <p>
+      Empowering 10,000+ Farmers with AI-driven insights, IoT monitoring, and
+      direct marketplace access.
+    </p>
+    <br />
+    <a href="#products" class="btn-main">Explore Marketplace</a>
+    <a
+      href="{% url 'signup' %}"
+      class="btn-main"
+      style="
+        background: transparent;
+        border: 2px solid white;
+        margin-left: 20px;
+      "
+      >Get Started Free</a
+    >
+  </div>
+</section>
+
+<section class="features" id="features">
+  <div class="section-header" data-aos="fade-up">
+    <h2>Our Smart Ecosystem</h2>
+    <p>Integrated AI-powered tools to revolutionize modern agriculture</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+      <i class="bx bx-leaf"></i>
+      <h3>AI Soil & Crop Analysis</h3>
+      <p>
+        Real-time soil health monitoring and predictive yield insights using
+        advanced sensors.
+      </p>
+    </div>
+    <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+      <i class="bx bx-cloud-rain"></i>
+      <h3>Weather & Irrigation AI</h3>
+      <p>
+        Automated irrigation and precise weather forecasts to optimize water
+        usage.
+      </p>
+    </div>
+    <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+      <i class="bx bx-video"></i>
+      <h3>Expert Video Consultation</h3>
+      <p>Connect with agricultural experts for personalized advice anytime.</p>
+    </div>
+    <div class="feature-card" data-aos="fade-up" data-aos-delay="400">
+      <i class="bx bx-store"></i>
+      <h3>Direct Marketplace</h3>
+      <p>
+        Sell produce directly to buyers and access quality seeds, tools &
+        fertilizers.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-container">
+    <div data-aos="fade-right">
+      <h2 style="font-size: 2.8rem; color: var(--primary); margin-bottom: 20px">
+        About FARMEASE
+      </h2>
+      <p>
+        FARMEASE is a comprehensive platform bridging technology and agriculture
+        to empower Indian farmers. We combine IoT, AI, and a transparent
+        marketplace to increase yields, reduce costs, and ensure fair prices.
+      </p>
+      <br />
+      <p>
+        From real-time farm monitoring to expert consultations and direct sales
+        – everything a modern farmer needs in one place.
+      </p>
+      <br />
+      <a href="#contact" class="btn-main">Learn More</a>
+    </div>
+    <div class="about-img" data-aos="fade-left">
+      <img
+        src="https://thumbs.dreamstime.com/b/smart-farming-begins-here-young-indian-farmer-s-innovation-384142426.jpg"
+        alt="Indian farmer using tablet in field"
+      />
+    </div>
+  </div>
+</section>
+
+<section class="products-section" id="products">
+  <div class="section-header" data-aos="fade-up">
+    <h2>Featured Marketplace</h2>
+    <p>
+      Premium seeds, smart devices, organic fertilizers & more – directly from
+      trusted suppliers
+    </p>
+  </div>
+  <div class="product-grid">
+    <div class="product-card" data-aos="zoom-in">
+      <img
+        src="https://askthefoodgeek.com/wp-content/uploads/2023/10/vegetable-seeds-from-Territorial-Seed-Company.jpg"
+        alt="Premium Organic Seeds"
+      />
+      <div class="product-info">
+        <h3>Premium Organic Seeds</h3>
+        <p>High-yield, disease-resistant varieties</p>
+        <p
+          class="product-price"
+          style="
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin: 10px 0;
+          "
+        >
+          ₹1,200 / bag
+        </p>
+        <button class="btn-main">Add to Cart</button>
+      </div>
+    </div>
+    <div class="product-card" data-aos="zoom-in" data-aos-delay="100">
+      <img
+        src="https://cdn.manxtechgroup.com/wp-content/uploads/2024/08/soil_moisture.jpg"
+        alt="IoT Soil Sensor Kit"
+      />
+      <div class="product-info">
+        <h3>IoT Soil Sensor Kit</h3>
+        <p>Monitor moisture, NPK & pH in real-time</p>
+        <p
+          class="product-price"
+          style="
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin: 10px 0;
+          "
+        >
+          ₹4,999
+        </p>
+        <button class="btn-main">Add to Cart</button>
+      </div>
+    </div>
+    <div class="product-card" data-aos="zoom-in" data-aos-delay="200">
+      <img
+        src="https://5.imimg.com/data5/SELLER/Default/2023/4/302623149/LB/TM/KQ/8487631/wormee-organic-vermicompost-fertilizer.jpg"
+        alt="Vermicompost Fertilizer"
+      />
+      <div class="product-info">
+        <h3>Vermicompost Fertilizer</h3>
+        <p>100% natural & nutrient-rich</p>
+        <p
+          class="product-price"
+          style="
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin: 10px 0;
+          "
+        >
+          ₹850 / 50kg
+        </p>
+        <button class="btn-main">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials" id="testimonials">
+  <div class="section-header" data-aos="fade-up">
+    <h2>What Farmers Say</h2>
+    <p>Real success stories from our growing community</p>
+  </div>
+  <div class="testimonial-grid">
+    <div class="testimonial-card" data-aos="fade-up">
+      <img
+        src="https://t4.ftcdn.net/jpg/05/95/55/89/360_F_595558992_qfqOX0fHV2P1T18pRS70wurMRNkKOA1w.jpg"
+        alt="Ramesh Kumar"
+        class="testimonial-img"
+      />
+      <p>
+        "FARMEASE helped me increase my yield by 40% with smart irrigation
+        advice. The marketplace gave me better prices!"
+      </p>
+      <h4>Ramesh Kumar, Punjab</h4>
+    </div>
+    <div class="testimonial-card" data-aos="fade-up" data-aos-delay="100">
+      <img
+        src="https://t4.ftcdn.net/jpg/04/02/58/99/360_F_402589975_cS7KzIRGMd8jg3QWdVhYrq0dkcLjLKno.jpg"
+        alt="Priya Sharma"
+        class="testimonial-img"
+      />
+      <p>
+        "Video consultations with experts saved my crop from pests. Best
+        platform for farmers!"
+      </p>
+      <h4>Priya Sharma, Maharashtra</h4>
+    </div>
+    <div class="testimonial-card" data-aos="fade-up" data-aos-delay="200">
+      <img
+        src="https://t4.ftcdn.net/jpg/06/40/47/35/360_F_640473588_4yYSFj5qj7RXxiMCtZv9jgq1Svs4ApC1.jpg"
+        alt="Arjun Singh"
+        class="testimonial-img"
+      />
+      <p>
+        "Direct sales through the marketplace eliminated middlemen. My income
+        doubled this season."
+      </p>
+      <h4>Arjun Singh, Uttar Pradesh</h4>
+    </div>
+  </div>
+</section>
+
+<section class="contact-section" id="contact">
+  <div class="section-header" data-aos="fade-up">
+    <h2>Get In Touch</h2>
+    <p>Our team is ready to assist you 24/7</p>
+  </div>
+  <div class="contact-container">
+    <div class="contact-info" data-aos="fade-right">
+      <h2 style="font-size: 2.5rem; color: var(--primary)">Contact Us</h2>
+      <p style="margin: 20px 0">
+        Questions about smart tools, marketplace, or consultations? We're here
+        to help.
+      </p>
+      <div style="margin-top: 30px">
+        <p>
+          <i
+            class="fas fa-map-marker-alt"
+            style="color: var(--primary); margin-right: 10px"
+          ></i
+          >Krishi Bhavan, New Delhi, India
+        </p>
+        <p>
+          <i
+            class="fas fa-phone-alt"
+            style="color: var(--primary); margin-right: 10px"
+          ></i
+          >+91 800 123 4567
+        </p>
+        <p>
+          <i
+            class="fas fa-envelope"
+            style="color: var(--primary); margin-right: 10px"
+          ></i
+          >contact@farmease.com
+        </p>
+      </div>
+      <div class="social-links" style="margin-top: 40px">
+        <a href="#"><i class="bx bxl-facebook"></i></a>
+        <a href="#"><i class="bx bxl-twitter"></i></a>
+        <a href="#"><i class="bx bxl-instagram"></i></a>
+        <a href="#"><i class="bx bxl-linkedin"></i></a>
+      </div>
+    </div>
+    <form class="contact-form" data-aos="fade-left">
+      <input type="text" placeholder="Your Name" required />
+      <input type="email" placeholder="Your Email" required />
+      <input type="tel" placeholder="Phone (Optional)" />
+      <textarea rows="6" placeholder="Your Message" required></textarea>
+      <button
+        type="submit"
+        class="btn-main"
+        style="width: 100%; padding: 18px; font-size: 1.1rem"
+      >
+        Send Message
+      </button>
+    </form>
+  </div>
+</section>
+
+{% endblock %} {% block extra_js %} {% endblock %}
